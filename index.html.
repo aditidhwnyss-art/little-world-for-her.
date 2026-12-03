@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little World ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:linear-gradient(135deg,#fff0f5,#ffe0eb,#fff7f8);
+ color:#79394f;text-align:center;
+ overflow-x:hidden;
+}
+section{padding:65px 20px;min-height:65vh;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center}
+h1{font-size:clamp(34px,8vw,55px);margin:12px}
+h2{font-size:30px}
+p{font-size:17px;line-height:1.8;max-width:550px}
+button{
+ background:#e8799d;color:white;border:0;
+ padding:14px 24px;border-radius:30px;
+ font-size:16px;cursor:pointer;margin:10px;
+ box-shadow:0 5px 15px #e8799d55;
+}
+button:hover{transform:scale(1.05)}
+.card{
+ background:#ffffffbb;border-radius:22px;
+ padding:25px;max-width:500px;width:100%;
+ box-shadow:0 8px 30px #b95c7730;
+}
+.heart{font-size:45px;animation:pulse 1.3s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.hidden{display:none}
+.photo{
+ width:100%;max-width:300px;
+ border-radius:20px;margin:15px;
+ box-shadow:0 8px 20px #b95c7750;
+}
+.memory{margin:15px 0}
+footer{padding:25px;color:#a65a75}
+.float{
+ position:fixed;bottom:-30px;
+ animation:rise 6s linear forwards;
+ pointer-events:none;z-index:5;
+}
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(35deg);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<section>
+ <div class="heart">💗</div>
+ <p>A tiny website for someone very special</p>
+ <h1>Hey, My Favourite Person!</h1>
+ <p>I made a little world for you. Because you deserve something as special as you are.</p>
+ <button onclick="document.getElementById('welcome').scrollIntoView({behavior:'smooth'})">
+  Open your surprise ✨
+ </button>
+</section>
+
+<section id="welcome">
+ <div class="card">
+  <h2>Welcome to our little world 🌷</h2>
+  <p>Out of all the people in this world, I'm so glad that I found you.</p>
+  <p>Ready to discover a few things I want you to know?</p>
+  <button onclick="showReasons()">Yes, show me! 💕</button>
+ </div>
+</section>
+
+<section id="reasons">
+ <h2>Reasons why you're special 💌</h2>
+ <div class="card">
+  <h3 id="reason">Your smile makes my day better.</h3>
+  <button onclick="nextReason()">Another reason ❤️</button>
+ </div>
+</section>
+
+<section>
+ <h2>Our little memories 📸</h2>
+ <div class="card">
+  <!-- Replace these image links with your photo URLs -->
+  <div class="memory">
+   <img class="photo" src="YOUR_PHOTO_URL_1" alt="Our memory">
+   <p>One of my favourite moments with you 💗</p>
+  </div>
+  <div class="memory">
+   <img class="photo" src="YOUR_PHOTO_URL_2" alt="Our memory">
+   <p>A memory I wish I could relive ✨</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>A little letter for you 💌</h2>
+ <div class="card">
+  <p>There's something I don't say enough...</p>
+  <button onclick="document.getElementById('letter').classList.toggle('hidden')">
+   Open my secret letter 💗
+  </button>
+  <div id="letter" class="hidden">
+   <p>
+   I don't need every day to be perfect.
+   I just want the little moments, the random conversations,
+   the silly laughs and the memories we make together.
+   </p>
+   <p>
+   Thank you for being you. You make ordinary days feel special.
+   I'm really lucky to have you in my life. ❤️
+   </p>
+   <p>With all my love,<br>Your favourite person 💕</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="heart">🥹</div>
+ <h2>One last thing...</h2>
+ <p>If I could choose one person to annoy with my silly jokes, random messages and endless affection...</p>
+ <h1>I'd still choose YOU. ❤️</h1>
+ <button onclick="finalSurprise()">Tap for one last surprise 🫶</button>
+ <div id="final" class="hidden">
+  <h2>YOU ARE MY FAVOURITE HELLO AND HARDEST GOODBYE. 💗</h2>
+  <p>Here's to us and all the memories still waiting to happen.</p>
+  <div class="heart">❤️</div>
+ </div>
+</section>
+
+<footer>Made with love, just for you. 💗</footer>
+
+<script>
+const reasons=[
+ "Your smile makes my day better. ❤️",
+ "I love how effortlessly you make me laugh.",
+ "Even boring conversations feel special with you.",
+ "You make me feel lucky in the simplest moments.",
+ "Your presence makes everything a little sweeter.",
+ "I love being able to be myself around you.",
+ "Because you're YOU, and that's more than enough. 💗"
+];
+let index=0;
+function nextReason(){
+ index=(index+1)%reasons.length;
+ document.getElementById("reason").textContent=reasons[index];
+}
+function showReasons(){
+ document.getElementById("reasons").scrollIntoView({behavior:"smooth"});
+}
+function finalSurprise(){
+ document.getElementById("final").classList.toggle("hidden");
+ hearts();
+}
+function hearts(){
+ for(let i=0;i<25;i++){
+  let h=document.createElement("div");
+  h.className="float";
+  h.textContent=["❤️","💗","💕","✨"][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6500);
+ }
+}
+setInterval(()=>{
+ if(Math.random()>.6)hearts();
+},5000);
+</script>
+</body>
+</html>
